@@ -17,6 +17,9 @@
         .children(".gallery-item")
         .each(function(index) {
           $.fn.mauGallery.methods.responsiveImageItem($(this));
+          if (options.lightBox) {
+            $.fn.mauGallery.methods.focusableImageItem($(this));
+          }
           $.fn.mauGallery.methods.moveItemInRowWrapper($(this));
           $.fn.mauGallery.methods.wrapItemInColumn($(this), options.columns);
           var theTag = $(this).data("gallery-tag");
@@ -54,6 +57,13 @@
         $.fn.mauGallery.methods.openLightBox($(this), options.lightboxId);
       } else {
         return;
+      }
+    });
+    // Clavier : Entrée ou Espace ouvre la lightbox, comme un clic
+    $(".gallery-item").on("keydown", function(event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        $(this).trigger("click");
       }
     });
 
@@ -113,10 +123,18 @@
         element.addClass("img-fluid");
       }
     },
+    // Rend l'image atteignable au clavier (Tab) et annoncée comme un bouton
+    focusableImageItem(element) {
+      if (element.prop("tagName") === "IMG") {
+        element.attr({ tabindex: "0", role: "button" });
+      }
+    },
     openLightBox(element, lightboxId) {
       $(`#${lightboxId}`)
         .find(".lightboxImage")
-        .attr("src", element.attr("src"));
+        .attr({ src: element.attr("src"), alt: element.attr("alt") });
+      // À la fermeture, rendre le focus à l'image qui a ouvert la lightbox
+      $(`#${lightboxId}`).one("hidden.bs.modal", () => element.trigger("focus"));
       $(`#${lightboxId}`).modal("toggle");
     },
     prevImage() {
@@ -126,7 +144,7 @@
           activeImage = $(this);
         }
       });
-      let activeTag = $(".tags-bar span.active-tag").data("images-toggle");
+      let activeTag = $(".tags-bar .active-tag").data("images-toggle");
       let imagesCollection = [];
       if (activeTag === "all") {
         $(".item-column").each(function() {
@@ -156,7 +174,7 @@
       next =
         imagesCollection[index] ||
         imagesCollection[imagesCollection.length - 1];
-      $(".lightboxImage").attr("src", $(next).attr("src"));
+      $(".lightboxImage").attr({ src: $(next).attr("src"), alt: $(next).attr("alt") });
     },
     nextImage() {
       let activeImage = null;
@@ -165,7 +183,7 @@
           activeImage = $(this);
         }
       });
-      let activeTag = $(".tags-bar span.active-tag").data("images-toggle");
+      let activeTag = $(".tags-bar .active-tag").data("images-toggle");
       let imagesCollection = [];
       if (activeTag === "all") {
         $(".item-column").each(function() {
@@ -193,24 +211,24 @@
         }
       });
       next = imagesCollection[index] || imagesCollection[0];
-      $(".lightboxImage").attr("src", $(next).attr("src"));
+      $(".lightboxImage").attr({ src: $(next).attr("src"), alt: $(next).attr("alt") });
     },
     createLightBox(gallery, lightboxId, navigation) {
       gallery.append(`<div class="modal fade" id="${
         lightboxId ? lightboxId : "galleryLightbox"
-      }" tabindex="-1" role="dialog" aria-hidden="true">
+      }" tabindex="-1" role="dialog" aria-label="Photo agrandie" aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-body">
                             ${
                               navigation
-                                ? '<div class="mg-prev" style="cursor:pointer;position:absolute;top:50%;left:-15px;background:white;"><</div>'
+                                ? '<button type="button" class="mg-prev" aria-label="Image précédente" style="cursor:pointer;position:absolute;top:50%;left:-15px;background:white;border:0;padding:0;"><span aria-hidden="true">&lt;</span></button>'
                                 : '<span style="display:none;" />'
                             }
-                            <img class="lightboxImage img-fluid" alt="Contenu de l'image affichée dans la modale au clique"/>
+                            <img class="lightboxImage img-fluid" alt=""/>
                             ${
                               navigation
-                                ? '<div class="mg-next" style="cursor:pointer;position:absolute;top:50%;right:-15px;background:white;}">></div>'
+                                ? '<button type="button" class="mg-next" aria-label="Image suivante" style="cursor:pointer;position:absolute;top:50%;right:-15px;background:white;border:0;padding:0;"><span aria-hidden="true">&gt;</span></button>'
                                 : '<span style="display:none;" />'
                             }
                         </div>
@@ -220,12 +238,12 @@
     },
     showItemTags(gallery, position, tags) {
       var tagItems =
-        '<li class="nav-item"><span class="nav-link active active-tag"  data-images-toggle="all">Tous</span></li>';
+        '<li class="nav-item"><button type="button" class="nav-link active active-tag" aria-pressed="true" data-images-toggle="all">Tous</button></li>';
       $.each(tags, function(index, value) {
-        tagItems += `<li class="nav-item active">
-                <span class="nav-link"  data-images-toggle="${value}">${value}</span></li>`;
+        tagItems += `<li class="nav-item">
+                <button type="button" class="nav-link" aria-pressed="false" data-images-toggle="${value}">${value}</button></li>`;
       });
-      var tagsRow = `<ul class="my-4 tags-bar nav nav-pills">${tagItems}</ul>`;
+      var tagsRow = `<ul class="my-4 tags-bar nav nav-pills" aria-label="Filtrer la galerie par catégorie">${tagItems}</ul>`;
 
       if (position === "bottom") {
         gallery.append(tagsRow);
@@ -239,8 +257,12 @@
       if ($(this).hasClass("active-tag")) {
         return;
       }
-      $(".active-tag").removeClass("active active-tag");
-      $(this).addClass("active-tag");
+      $(".active-tag")
+        .removeClass("active active-tag")
+        .attr("aria-pressed", "false");
+      $(this)
+        .addClass("active-tag")
+        .attr("aria-pressed", "true");
 
       var tag = $(this).data("images-toggle");
 

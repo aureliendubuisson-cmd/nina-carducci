@@ -77,25 +77,26 @@
 	<script src="./assets/scripts.js"></script>
 </head>
 <body>
-<div class="top-header">
+<header class="top-header">
 	<h1 class="name">Nina Carducci</h1>
-	<div class="nav">   
+	<nav class="nav" aria-label="Menu principal">
 		<ul>
 			<li><a href="#about">À propos</a></li>
 			<li><a href="#gallery">Galerie</a></li>
 			<li><a href="#services">Service</a></li>
 			<li><a href="#contact">Contact</a></li>
-			<li><a class="social-link" href="https://www.instagram.com/ninacarducci.photo/?hl=fr" target="_blank"><img src="assets/images/instagram.png" width="20" height="20" alt="Instagram de Nina Carducci"></a></li>
+			<li><a class="social-link" href="https://www.instagram.com/ninacarducci.photo/?hl=fr" target="_blank"><img src="assets/images/instagram.png" width="20" height="20" alt="Instagram de Nina Carducci (nouvelle fenêtre)"></a></li>
 		</ul>
-	</div>
-</div>
+	</nav>
+</header>
+<main>
 <div id="header">
 
 	<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
 		<div class="carousel-indicators">
-			<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-			<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-			<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+			<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositive 1"></button>
+			<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Diapositive 2"></button>
+			<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Diapositive 3"></button>
 		</div>
 		<div class="carousel-inner">
 			<div class="carousel-item active">
@@ -119,11 +120,11 @@
 		</div>
 		<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
 			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-			<span class="visually-hidden">Previous</span>
+			<span class="visually-hidden">Précédent</span>
 		</button>
 		<button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
 			<span class="carousel-control-next-icon" aria-hidden="true"></span>
-			<span class="visually-hidden">Next</span>
+			<span class="visually-hidden">Suivant</span>
 		</button>
 	</div>
 </div>
@@ -171,7 +172,7 @@
 				<p>Pour capturer vos moments les plus précieux et garder un souvenir impérissable. Je me déplace en Île-de-France pour réaliser vos photos</p>
 			</div>
 			<div class="service__price">
-				<h4>350€/demi journée</h4>
+				<p class="h4">350€/demi journée</p>
 				<span>Matériel, déplacement inclus</span>
 			</div>
 
@@ -182,7 +183,7 @@
 				<p>Vous souhaitez retoucher vos photos pour un résultat professionnel ? Bénéficier d’un rendu optimal pour vos publications</p>
 			</div>
 			<div class="service__price">
-				<h4>50€/photo</h4>
+				<p class="h4">50€/photo</p>
 				<span>2 AR par photo</span>
 			</div>
 		</div>
@@ -192,7 +193,7 @@
 				<p>Partagez avec vos proches et vos clients les photos des moments partagés ensemble à travers un album photo personnalisé</p>
 			</div>
 			<div class="service__price">
-				<h4>400€ album A4</h4>
+				<p class="h4">400€ album A4</p>
 				<span>30 pages recto/verso</span>
 			</div>
 		</div>
@@ -216,12 +217,13 @@
 				<a href="tel:+33556677889">05 56 67 78 89</a> — du lundi au vendredi, de 10 h à 19 h
 			</address>
 			<form action="" method="post">
+				<p>Tous les champs sont obligatoires.</p>
 				<label for="nom">Nom</label>
-				<input type="text" name="nom" id="nom" autocomplete="name">
+				<input type="text" name="nom" id="nom" autocomplete="name" required>
 				<label for="email">Email</label>
-				<input type="email" name="email" id="email" autocomplete="email">
+				<input type="email" name="email" id="email" autocomplete="email" required>
 				<label for="message">Message</label>
-				<textarea name="message" id="message" cols="30" rows="10"></textarea>
+				<textarea name="message" id="message" cols="30" rows="10" required></textarea>
 				<input type="submit" value="Envoyer"/>
 			</form>
 		</div>
@@ -230,5 +232,6 @@
 		</div>
 	</div>
 </div>
+</main>
 </body>
 </html>

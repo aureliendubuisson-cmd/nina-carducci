@@ -172,7 +172,7 @@
         }
       });
       next =
-        imagesCollection[index] ||
+        imagesCollection[index - 1] ||
         imagesCollection[imagesCollection.length - 1];
       $(".lightboxImage").attr({ src: $(next).attr("src"), alt: $(next).attr("alt") });
     },
@@ -210,7 +210,7 @@
           index = i;
         }
       });
-      next = imagesCollection[index] || imagesCollection[0];
+      next = imagesCollection[index + 1] || imagesCollection[0];
       $(".lightboxImage").attr({ src: $(next).attr("src"), alt: $(next).attr("alt") });
     },
     createLightBox(gallery, lightboxId, navigation) {
@@ -261,7 +261,7 @@
         .removeClass("active active-tag")
         .attr("aria-pressed", "false");
       $(this)
-        .addClass("active-tag")
+        .addClass("active active-tag")
         .attr("aria-pressed", "true");
 
       var tag = $(this).data("images-toggle");
